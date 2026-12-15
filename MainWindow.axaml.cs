@@ -64,6 +64,7 @@ public partial class MainWindow : Window
     {
         ItemsListBox.IsVisible = screen == ItemsListBox;
         DetailsPanel.IsVisible = screen == DetailsPanel;
+        AddPanel.IsVisible = screen == AddPanel;
     }
 
     private void OnDetailsClick(object? sender, RoutedEventArgs e)
@@ -84,5 +85,42 @@ public partial class MainWindow : Window
     private void OnBackToListClick(object? sender, RoutedEventArgs e)
     {
         ShowScreen(ItemsListBox);
+    }
+
+    private void OnAddScreenClick(object? sender, RoutedEventArgs e)
+    {
+        TitleInput.Text = string.Empty;
+        CategoryInput.Text = string.Empty;
+        YearInput.Text = string.Empty;
+        DescriptionInput.Text = string.Empty;
+        ShowScreen(AddPanel);
+    }
+
+    private void OnSaveItemClick(object? sender, RoutedEventArgs e)
+    {
+        var title = TitleInput.Text?.Trim() ?? string.Empty;
+        var category = CategoryInput.Text?.Trim() ?? string.Empty;
+        var year = YearInput.Text?.Trim() ?? string.Empty;
+        var description = (DescriptionInput.Text?.Trim() ?? string.Empty).Replace("\r\n", " ").Replace("\n", " ");
+
+        if (string.IsNullOrWhiteSpace(title))
+        {
+            StatusTextBlock.Text = "Tytuł nie może być pusty.";
+            return;
+        }
+
+        try
+        {
+            Directory.CreateDirectory("dane");
+            var line = $"{title} | {category} | {year} | {description}{Environment.NewLine}";
+            File.AppendAllText(DataFilePath, line, new UTF8Encoding(false));
+            LoadItems();
+            ShowScreen(ItemsListBox);
+            StatusTextBlock.Text = $"Dodano pozycję: {title}";
+        }
+        catch (Exception ex)
+        {
+            StatusTextBlock.Text = $"Błąd zapisu pliku: {ex.Message}";
+        }
     }
 }

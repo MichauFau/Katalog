@@ -7,6 +7,7 @@
         <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
             <TextBlock Text="Katalog zbioru" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
             <Button x:Name="DetailsButton" Content="Szczegóły" Click="OnDetailsClick"/>
+            <Button x:Name="AddScreenButton" Content="Dodaj pozycję" Click="OnAddScreenClick"/>
         </StackPanel>
 
         <!-- Ekran 1: Lista -->
@@ -20,6 +21,21 @@
                 <TextBlock x:Name="DetailYearText" Foreground="DimGray"/>
                 <TextBlock x:Name="DetailDescriptionText" TextWrapping="Wrap" Margin="0,8,0,12"/>
                 <Button Content="Wróć do listy" Click="OnBackToListClick" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Ekran 3: Formularz dodawania -->
+        <Border x:Name="AddPanel" Grid.Row="1" IsVisible="False" BorderBrush="LightGray" BorderThickness="1" Padding="16" CornerRadius="6">
+            <StackPanel Spacing="8">
+                <TextBlock Text="Nowa pozycja" FontSize="18" FontWeight="Bold"/>
+                <TextBox x:Name="TitleInput" PlaceholderText="Tytuł"/>
+                <TextBox x:Name="CategoryInput" PlaceholderText="Kategoria (np. Książka, Film, Gra)"/>
+                <TextBox x:Name="YearInput" PlaceholderText="Rok wydania"/>
+                <TextBox x:Name="DescriptionInput" PlaceholderText="Opis" AcceptsReturn="True" Height="90" TextWrapping="Wrap"/>
+                <StackPanel Orientation="Horizontal" Spacing="8" Margin="0,8,0,0">
+                    <Button Content="Zapisz" Click="OnSaveItemClick"/>
+                    <Button Content="Anuluj" Click="OnBackToListClick"/>
+                </StackPanel>
             </StackPanel>
         </Border>
 
