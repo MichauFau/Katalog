@@ -1,9 +1,11 @@
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
-        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
-        mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
         x:Class="Katalog.MainWindow"
-        Title="Katalog">
-    Welcome to Avalonia!
+        Title="Katalog"
+        Width="760" Height="520">
+    <Grid Margin="16" RowDefinitions="Auto,*,Auto">
+        <TextBlock Grid.Row="0" Text="Katalog zbioru" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+        <ListBox x:Name="ItemsListBox" Grid.Row="1"/>
+        <TextBlock x:Name="StatusTextBlock" Grid.Row="2" Margin="0,8,0,0" Foreground="Gray"/>
+    </Grid>
 </Window>
