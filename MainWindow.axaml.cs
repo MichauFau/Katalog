@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Text;
 using Avalonia.Controls;
+using Avalonia.Interactivity;
 
 namespace Katalog;
 
@@ -57,5 +58,31 @@ public partial class MainWindow : Window
         {
             StatusTextBlock.Text = $"Błąd odczytu pliku: {ex.Message}";
         }
+    }
+
+    private void ShowScreen(Control screen)
+    {
+        ItemsListBox.IsVisible = screen == ItemsListBox;
+        DetailsPanel.IsVisible = screen == DetailsPanel;
+    }
+
+    private void OnDetailsClick(object? sender, RoutedEventArgs e)
+    {
+        if (ItemsListBox.SelectedItem is not CatalogItem item)
+        {
+            StatusTextBlock.Text = "Wybierz pozycję z listy, aby zobaczyć szczegóły.";
+            return;
+        }
+
+        DetailTitleText.Text = item.Title;
+        DetailCategoryText.Text = $"Kategoria: {item.Category}";
+        DetailYearText.Text = $"Rok: {item.Year}";
+        DetailDescriptionText.Text = item.Description;
+        ShowScreen(DetailsPanel);
+    }
+
+    private void OnBackToListClick(object? sender, RoutedEventArgs e)
+    {
+        ShowScreen(ItemsListBox);
     }
 }

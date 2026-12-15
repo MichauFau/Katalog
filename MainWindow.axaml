@@ -4,8 +4,25 @@
         Title="Katalog"
         Width="760" Height="520">
     <Grid Margin="16" RowDefinitions="Auto,*,Auto">
-        <TextBlock Grid.Row="0" Text="Katalog zbioru" FontSize="20" FontWeight="Bold" Margin="0,0,0,12"/>
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="12" Margin="0,0,0,12">
+            <TextBlock Text="Katalog zbioru" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
+            <Button x:Name="DetailsButton" Content="Szczegóły" Click="OnDetailsClick"/>
+        </StackPanel>
+
+        <!-- Ekran 1: Lista -->
         <ListBox x:Name="ItemsListBox" Grid.Row="1"/>
+
+        <!-- Ekran 2: Szczegóły -->
+        <Border x:Name="DetailsPanel" Grid.Row="1" IsVisible="False" BorderBrush="LightGray" BorderThickness="1" Padding="16" CornerRadius="6">
+            <StackPanel Spacing="8">
+                <TextBlock x:Name="DetailTitleText" FontSize="18" FontWeight="Bold"/>
+                <TextBlock x:Name="DetailCategoryText" Foreground="DimGray"/>
+                <TextBlock x:Name="DetailYearText" Foreground="DimGray"/>
+                <TextBlock x:Name="DetailDescriptionText" TextWrapping="Wrap" Margin="0,8,0,12"/>
+                <Button Content="Wróć do listy" Click="OnBackToListClick" HorizontalAlignment="Left"/>
+            </StackPanel>
+        </Border>
+
         <TextBlock x:Name="StatusTextBlock" Grid.Row="2" Margin="0,8,0,0" Foreground="Gray"/>
     </Grid>
 </Window>
