@@ -8,6 +8,8 @@
             <TextBlock Text="Katalog zbioru" FontSize="20" FontWeight="Bold" VerticalAlignment="Center"/>
             <Button x:Name="DetailsButton" Content="Szczegóły" Click="OnDetailsClick"/>
             <Button x:Name="AddScreenButton" Content="Dodaj pozycję" Click="OnAddScreenClick"/>
+            <Button Click="OnCountClick">Policz</Button>
+            <TextBlock x:Name="CountResultText" VerticalAlignment="Center" FontWeight="SemiBold"/>
         </StackPanel>
 
         <!-- Ekran 1: Lista -->

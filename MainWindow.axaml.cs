@@ -123,4 +123,30 @@ public partial class MainWindow : Window
             StatusTextBlock.Text = $"Błąd zapisu pliku: {ex.Message}";
         }
     }
+
+    private void OnCountClick(object? sender, RoutedEventArgs e)
+    {
+        try
+        {
+            if (!File.Exists(DataFilePath))
+            {
+                CountResultText.Text = "Liczba pozycji: 0";
+                return;
+            }
+
+            var lines = File.ReadAllLines(DataFilePath, Encoding.UTF8);
+            var count = 0;
+            foreach (var line in lines)
+            {
+                if (!string.IsNullOrWhiteSpace(line))
+                    count++;
+            }
+
+            CountResultText.Text = $"Liczba pozycji: {count}";
+        }
+        catch (Exception ex)
+        {
+            StatusTextBlock.Text = $"Błąd zliczania pozycji: {ex.Message}";
+        }
+    }
 }
